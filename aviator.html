@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAEJOR - AVIATOR</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app">
+    <header class="top-nav panel">
+        <div class="brand-block">
+            <span class="brand-logo">MAEJOR</span>
+            <span class="brand-sub">Aviator Module</span>
+        </div>
+        <nav class="main-menu">
+            <a href="aviator.html" class="menu-item active">AVIATOR</a>
+            <a href="index.html" class="menu-item">COSMOS</a>
+            <a href="jetx.html" class="menu-item">JET X</a>
+            <a href="docs/index.html" class="menu-item">DOCS</a>
+        </nav>
+    </header>
+
+    <section class="dashboard-grid">
+        <div class="column column-left">
+            <section class="panel">
+                <h2>Entrees AVIATOR</h2>
+                <div class="form-grid">
+                    <label>
+                        Heure dernier crash (hh:mm:ss)
+                        <input type="text" id="avInputTime" value="02:53:00" maxlength="8" inputmode="numeric">
+                    </label>
+                    <label>
+                        Resultat precedent
+                        <input type="text" id="avInputPrev" value="2.24">
+                    </label>
+                    <label>
+                        Decimal (10 chiffres)
+                        <input type="text" id="avInputDec" value="4808686729" maxlength="10" inputmode="numeric">
+                    </label>
+                </div>
+                <div class="actions">
+                    <button id="avCalcBtn">Calculer AVIATOR</button>
+                </div>
+            </section>
+        </div>
+
+        <div class="column column-center">
+            <section class="panel prediction-panel">
+                <h2>Prediction AVIATOR</h2>
+                <div class="prediction-main">
+                    <strong class="prediction-time" id="avPredTime">--:--:--</strong>
+                </div>
+                <div class="result-stats">
+                    <span>Resultat: <strong id="avPredValue">x1.00</strong></span>
+                    <span>Min: <strong id="avMin">x1.00</strong></span>
+                    <span>Moy: <strong id="avAvg">x1.00</strong></span>
+                </div>
+                <div class="result-stats">
+                    <span>Max: <strong id="avMax">x1.00</strong></span>
+                    <span>P(>x1.40): <strong id="avProbNext">0.00%</strong></span>
+                    <span>P(3 tours): <strong id="avProb3">0.00%</strong></span>
+                </div>
+                <div class="result-stats">
+                    <span>Confiance: <strong id="avConf">0.0%</strong></span>
+                    <span>Projection: <strong>3 tours max</strong></span>
+                    <span>Mode: <strong>Aviator spec</strong></span>
+                </div>
+                <div class="intervals-box">
+                    <div class="intervals-title">Projection 3 tours AVIATOR</div>
+                    <div id="avRounds" class="intervals-list"></div>
+                </div>
+            </section>
+        </div>
+
+        <div class="column column-right">
+            <section class="panel">
+                <h2>Notes AVIATOR</h2>
+                <div class="summary-compact">
+                    <div class="summary-row">
+                        <span class="label">Specificite</span>
+                        <strong>Seuil de travail adapte a x1.40.</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">Algorithme</span>
+                        <strong>Fichier dedie: js/aviator-algorithms.js</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">Interface</span>
+                        <strong>Page dediee: AVIATOR avec 3 tours max.</strong>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+</main>
+<footer class="app-footer">by Alex Maejor</footer>
+<script src="js/aviator-algorithms.js"></script>
+<script src="js/aviator-app.js"></script>
+</body>
+</html>

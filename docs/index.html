@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation Viewer</title>
+    <style>
+        :root {
+            --bg: #0f1424;
+            --panel: #171f36;
+            --text: #ecf2ff;
+            --muted: #9fb2da;
+            --border: #2b3c63;
+            --accent: #6cc1ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: linear-gradient(180deg, #0a0f1b, var(--bg));
+            color: var(--text);
+        }
+        .wrap {
+            width: min(1100px, calc(100% - 2rem));
+            margin: 1rem auto 2rem;
+            display: grid;
+            gap: 0.8rem;
+        }
+        .bar {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.8rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: #202b49;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.45rem 0.7rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .doc {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            line-height: 1.55;
+        }
+        .doc h1, .doc h2, .doc h3 { margin-top: 1rem; margin-bottom: 0.5rem; }
+        .doc h1 { font-size: 1.4rem; }
+        .doc h2 { font-size: 1.1rem; color: var(--accent); }
+        .doc ul { margin: 0.35rem 0 0.75rem 1.2rem; }
+        .doc li { margin-bottom: 0.2rem; }
+        .doc p { margin: 0.35rem 0 0.6rem; }
+        .doc code {
+            background: #0f1730;
+            border: 1px solid #24365e;
+            padding: 0.08rem 0.3rem;
+            border-radius: 6px;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+        }
+        .hint { color: var(--muted); font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="bar">
+        <button class="btn active" data-file="algo-fr.md">Algo FR</button>
+        <button class="btn" data-file="algo-en.md">Algo EN</button>
+        <button class="btn" data-file="roadmap.md">Roadmap</button>
+        <span class="hint">Affichage local des fichiers Markdown du dossier docs.</span>
+    </div>
+    <article id="doc" class="doc">Chargement...</article>
+</div>
+
+<script>
+    function escapeHtml(text) {
+        return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+    }
+
+    function renderMarkdown(md) {
+        const lines = md.replace(/\r\n/g, "\n").split("\n");
+        let html = "";
+        let inList = false;
+
+        for (const raw of lines) {
+            const line = raw.trimEnd();
+
+            if (!line.trim()) {
+                if (inList) {
+                    html += "</ul>";
+                    inList = false;
+                }
+                continue;
+            }
+
+            if (line.startsWith("# ")) {
+                if (inList) { html += "</ul>"; inList = false; }
+                html += `<h1>${escapeHtml(line.slice(2))}</h1>`;
+                continue;
+            }
+
+            if (line.startsWith("## ")) {
+                if (inList) { html += "</ul>"; inList = false; }
+                html += `<h2>${escapeHtml(line.slice(3))}</h2>`;
+                continue;
+            }
+
+            if (line.startsWith("### ")) {
+                if (inList) { html += "</ul>"; inList = false; }
+                html += `<h3>${escapeHtml(line.slice(4))}</h3>`;
+                continue;
+            }
+
+            if (line.startsWith("- ")) {
+                if (!inList) {
+                    html += "<ul>";
+                    inList = true;
+                }
+                html += `<li>${escapeHtml(line.slice(2)).replace(/`([^`]+)`/g, "<code>$1</code>")}</li>`;
+                continue;
+            }
+
+            if (inList) {
+                html += "</ul>";
+                inList = false;
+            }
+
+            const paragraph = escapeHtml(line).replace(/`([^`]+)`/g, "<code>$1</code>");
+            html += `<p>${paragraph}</p>`;
+        }
+
+        if (inList) {
+            html += "</ul>";
+        }
+
+        return html || "<p>Document vide.</p>";
+    }
+
+    async function loadDoc(file) {
+        const res = await fetch(file);
+        if (!res.ok) {
+            document.getElementById("doc").innerHTML = `<p>Erreur de chargement: ${file}</p>`;
+            return;
+        }
+        const text = await res.text();
+        document.getElementById("doc").innerHTML = renderMarkdown(text);
+    }
+
+    const buttons = Array.from(document.querySelectorAll(".btn[data-file]"));
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            buttons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            loadDoc(btn.dataset.file);
+        });
+    });
+
+    loadDoc("algo-fr.md");
+</script>
+</body>
+</html>

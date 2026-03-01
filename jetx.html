@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAEJOR - JET X</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app">
+    <header class="top-nav panel">
+        <div class="brand-block">
+            <span class="brand-logo">MAEJOR</span>
+            <span class="brand-sub">Jet X Module</span>
+        </div>
+        <nav class="main-menu">
+            <a href="aviator.html" class="menu-item">AVIATOR</a>
+            <a href="index.html" class="menu-item">COSMOS</a>
+            <a href="jetx.html" class="menu-item active">JET X</a>
+            <a href="docs/index.html" class="menu-item">DOCS</a>
+        </nav>
+    </header>
+
+    <section class="dashboard-grid">
+        <div class="column column-left">
+            <section class="panel">
+                <h2>Entrees JET X</h2>
+                <div class="form-grid">
+                    <label>
+                        Heure dernier crash (hh:mm:ss)
+                        <input type="text" id="jxInputTime" value="03:12:00" maxlength="8" inputmode="numeric">
+                    </label>
+                    <label>
+                        Resultat precedent
+                        <input type="text" id="jxInputPrev" value="1.88">
+                    </label>
+                    <label>
+                        Decimal (10 chiffres)
+                        <input type="text" id="jxInputDec" value="6284062193" maxlength="10" inputmode="numeric">
+                    </label>
+                </div>
+                <div class="actions">
+                    <button id="jxCalcBtn">Calculer JET X</button>
+                </div>
+            </section>
+        </div>
+
+        <div class="column column-center">
+            <section class="panel prediction-panel">
+                <h2>Prediction JET X</h2>
+                <div class="prediction-main">
+                    <strong class="prediction-time" id="jxPredTime">--:--:--</strong>
+                </div>
+                <div class="result-stats">
+                    <span>Resultat: <strong id="jxPredValue">x1.00</strong></span>
+                    <span>Min: <strong id="jxMin">x1.00</strong></span>
+                    <span>Moy: <strong id="jxAvg">x1.00</strong></span>
+                </div>
+                <div class="result-stats">
+                    <span>Max: <strong id="jxMax">x1.00</strong></span>
+                    <span>P(>x1.60): <strong id="jxProbNext">0.00%</strong></span>
+                    <span>P(3 tours): <strong id="jxProb3">0.00%</strong></span>
+                </div>
+                <div class="result-stats">
+                    <span>Confiance: <strong id="jxConf">0.0%</strong></span>
+                    <span>Projection: <strong>3 tours max</strong></span>
+                    <span>Mode: <strong>Jet X spec</strong></span>
+                </div>
+                <div class="intervals-box">
+                    <div class="intervals-title">Projection 3 tours JET X</div>
+                    <div id="jxRounds" class="intervals-list"></div>
+                </div>
+            </section>
+        </div>
+
+        <div class="column column-right">
+            <section class="panel">
+                <h2>Notes JET X</h2>
+                <div class="summary-compact">
+                    <div class="summary-row">
+                        <span class="label">Specificite</span>
+                        <strong>Seuil de travail adapte a x1.60.</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">Algorithme</span>
+                        <strong>Fichier dedie: js/jetx-algorithms.js</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">Interface</span>
+                        <strong>Approche plus defensive sur les signaux.</strong>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+</main>
+<footer class="app-footer">by Alex Maejor</footer>
+<script src="js/jetx-algorithms.js"></script>
+<script src="js/jetx-app.js"></script>
+</body>
+</html>

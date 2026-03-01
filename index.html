@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator Predictor Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app">
+    <header class="top-nav panel">
+        <div class="brand-block">
+            <span class="brand-logo">MAEJOR</span>
+            <span class="brand-sub">Predictor App</span>
+        </div>
+        <nav class="main-menu">
+            <a href="aviator.html" class="menu-item">AVIATOR</a>
+            <a href="index.html" class="menu-item active">COSMOS</a>
+            <a href="jetx.html" class="menu-item">JET X</a>
+            <a href="docs/index.html" class="menu-item">DOCS</a>
+        </nav>
+    </header>
+
+    <section class="dashboard-grid">
+        <div class="column column-left">
+            <section class="panel">
+                <h2>Entrees</h2>
+                <div class="form-grid">
+                    <label>
+                        Heure dernier crash (hh:mm:ss)
+                        <input type="text" id="inputLastTime" value="02:53:00" placeholder="hh:mm:ss" maxlength="8" inputmode="numeric">
+                    </label>
+                    <label>
+                        Resultat precedent
+                        <input type="text" id="inputResult" value="4.12" placeholder="4.12">
+                    </label>
+                    <label>
+                        Decimal (10 chiffres)
+                        <input type="text" id="inputDec" value="4808686729" maxlength="10" inputmode="numeric" placeholder="4808686729">
+                    </label>
+                </div>
+                <div class="actions">
+                    <button id="predictBtn">Calculer la prediction</button>
+                </div>
+            </section>
+        </div>
+
+        <div class="column column-center">
+            <section class="panel prediction-panel">
+                <h2>Prediction</h2>
+                <div class="prediction-main">
+                    <strong class="prediction-time" id="predictedTimeValue">03:04:00</strong>
+                </div>
+                <div class="result-stats">
+                    <span>Min: <strong id="minResultValue">x1.00</strong></span>
+                    <span>Moy: <strong id="avgResultValue">x1.00</strong></span>
+                    <span>Max: <strong id="maxResultValue">x1.00</strong></span>
+                </div>
+                <div class="result-stats">
+                    <span>P(>x1.50): <strong id="probNext150">0.00%</strong></span>
+                    <span>P(3 tours): <strong id="probThree150">0.00%</strong></span>
+                    <span>Confiance: <strong id="modelConfidence">0.0%</strong></span>
+                </div>
+                <div class="intervals-box">
+                    <div class="intervals-title">3 tours possibles > x1.50 (minimum, moyenne, maximum)</div>
+                    <div id="highIntervalsList" class="intervals-list"></div>
+                </div>
+                <div class="details">
+                    <a href="resume-calcul.html">Voir le resume calcul detaille</a>
+                </div>
+            </section>
+        </div>
+
+        <div class="column column-right">
+            <section class="panel history-panel">
+                <div class="history-header">
+                    <h2>Historique</h2>
+                    <button id="clearHistoryBtn" class="danger">Effacer</button>
+                </div>
+                <div id="historiqueContainer" class="history-list"></div>
+            </section>
+        </div>
+    </section>
+</main>
+<footer class="app-footer">by Alex Maejor</footer>
+
+<script src="js/cosmos-algorithms.js"></script>
+<script src="js/cosmos-app.js"></script>
+</body>
+</html>

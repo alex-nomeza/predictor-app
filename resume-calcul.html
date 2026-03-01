@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Calcul</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app">
+    <header class="top-nav panel">
+        <div class="brand-block">
+            <span class="brand-logo">MAEJOR</span>
+            <span class="brand-sub">Calcul Detaille</span>
+        </div>
+        <nav class="main-menu">
+            <a href="index.html" class="menu-item active">Retour Dashboard</a>
+        </nav>
+    </header>
+
+    <section class="panel">
+        <h2>Resultat Final</h2>
+        <div class="result-stats">
+            <span>Heure predite: <strong id="predictionTimeDisplay">-</strong></span>
+            <span>Resultat estime: <strong id="predictionCrashDisplay">-</strong></span>
+            <span>Confiance: <strong id="confidenceDisplay">-</strong></span>
+        </div>
+        <div class="result-stats">
+            <span>Min: <strong id="predictionMinDisplay">-</strong></span>
+            <span>Moy: <strong id="predictionAvgDisplay">-</strong></span>
+            <span>Max: <strong id="predictionMaxDisplay">-</strong></span>
+        </div>
+        <div class="result-stats">
+            <span>P(>x1.50): <strong id="probNextDisplay">-</strong></span>
+            <span>P(3 tours): <strong id="probThreeDisplay">-</strong></span>
+            <span>Dernier temps: <strong id="lastTimeDisplay">-</strong></span>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Bases Utilisees</h2>
+        <div class="calc-grid">
+            <article class="step-card">
+                <span class="step-index">1</span>
+                <div class="step-body">
+                    <h3>Entrees brutes</h3>
+                    <p class="formula">Decimal = <span id="decDisplay">-</span></p>
+                    <p class="formula">Resultat precedent = <span id="resultDisplay">-</span></p>
+                    <p class="formula">Constante = <span id="constDisplay">-</span> | RTP = <span id="rtpDisplay">-</span></p>
+                </div>
+            </article>
+
+            <article class="step-card">
+                <span class="step-index">2</span>
+                <div class="step-body">
+                    <h3>Transformation HEX / DEC</h3>
+                    <p class="formula">HEX derive = <span id="hexDisplay">-</span></p>
+                    <p class="formula">Premier HEX = <span id="firstHexDisplay">-</span> <span id="firstHexValue">(-)</span></p>
+                    <p class="formula">Premier DEC = <span id="firstDecDisplay">-</span></p>
+                </div>
+            </article>
+
+            <article class="step-card">
+                <span class="step-index">3</span>
+                <div class="step-body">
+                    <h3>Difference de minutes</h3>
+                    <p class="formula"><span id="minutesCalc">-</span></p>
+                    <p class="formula">Minutes ajoutees = <span id="minutesToAdd">-</span> min</p>
+                    <p class="formula">HEX fin / seconde = <span id="fixedSecondBadge">-</span></p>
+                </div>
+            </article>
+
+            <article class="step-card">
+                <span class="step-index">4</span>
+                <div class="step-body">
+                    <h3>Formule de base</h3>
+                    <p class="formula" id="formulaBaseDisplay">-</p>
+                    <p class="formula">Regle clamp: si resultat &lt; 1.00 alors 1.00</p>
+                </div>
+            </article>
+
+            <article class="step-card">
+                <span class="step-index">5</span>
+                <div class="step-body">
+                    <h3>Couche probabiliste</h3>
+                    <p class="formula">P(>x1.50) = <span id="probNextDisplayInline">-</span></p>
+                    <p class="formula">P(3 tours >x1.50) = <span id="probThreeDisplayInline">-</span></p>
+                    <p class="formula">Confiance modele = <span id="confidenceDisplayInline">-</span></p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Projection 3 Tours (Max)</h2>
+        <div class="rounds-table-wrap">
+            <table class="rounds-table">
+                <thead>
+                <tr>
+                    <th>Tour</th>
+                    <th>Heure</th>
+                    <th>Min</th>
+                    <th>Moy</th>
+                    <th>Max</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody id="roundsBody">
+                <tr><td colspan="6">Aucune donnee</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>
+    (function () {
+        function setText(id, value) {
+            var el = document.getElementById(id);
+            if (el) {
+                el.innerText = value;
+            }
+        }
+
+        function setHtml(id, value) {
+            var el = document.getElementById(id);
+            if (el) {
+                el.innerHTML = value;
+            }
+        }
+
+        var state = null;
+        try {
+            state = JSON.parse(localStorage.getItem("cosmosLastState") || "null");
+        } catch (e) {
+            state = null;
+        }
+
+        if (!state) {
+            return;
+        }
+
+        setText("predictionTimeDisplay", state.predictionTime || "-");
+        setText("predictionCrashDisplay", state.crashValue ? "x" + state.crashValue : "-");
+        setText("predictionMinDisplay", state.minResult ? "x" + state.minResult : "-");
+        setText("predictionAvgDisplay", state.avgResult ? "x" + state.avgResult : "-");
+        setText("predictionMaxDisplay", state.maxResult ? "x" + state.maxResult : "-");
+
+        setText("probNextDisplay", state.probAboveThreshold ? state.probAboveThreshold + "%" : "-");
+        setText("probThreeDisplay", state.probThreeAboveThreshold ? state.probThreeAboveThreshold + "%" : "-");
+        setText("confidenceDisplay", state.confidenceScore ? state.confidenceScore + "%" : "-");
+        setText("lastTimeDisplay", state.lastTime || "-");
+
+        setText("probNextDisplayInline", state.probAboveThreshold ? state.probAboveThreshold + "%" : "-");
+        setText("probThreeDisplayInline", state.probThreeAboveThreshold ? state.probThreeAboveThreshold + "%" : "-");
+        setText("confidenceDisplayInline", state.confidenceScore ? state.confidenceScore + "%" : "-");
+
+        setText("hexDisplay", state.hex || "-");
+        setText("decDisplay", state.dec || "-");
+        setText("constDisplay", String(state.constant || "-"));
+        setText("rtpDisplay", String(state.rtp || "-"));
+        setText("resultDisplay", String(state.previousResult || "-"));
+
+        setText("firstHexDisplay", state.firstHexChar || "-");
+        setText("firstHexValue", "(" + String(state.firstHex || "-") + ")");
+        setText("firstDecDisplay", String(state.firstDec || "-"));
+
+        setText("minutesToAdd", String(state.minutesToAdd || "-"));
+        setText("minutesCalc", String(state.firstHex || "-") + " - " + String(state.firstDec || "-") + " = " + String(state.minutesToAdd || "-"));
+        setText("fixedSecondBadge", String(state.second || "-") + " s (" + String(state.last3Hex || "-") + ")");
+        setText("formulaBaseDisplay", state.formulaText || "-");
+
+        var rounds = Array.isArray(state.threeRoundForecast) ? state.threeRoundForecast : [];
+        if (!rounds.length) {
+            return;
+        }
+
+        var rows = rounds.map(function (r) {
+            var status = r.isHigh ? "HIGH" : "NORMAL";
+            return "<tr>" +
+                "<td>Tour " + r.round + "</td>" +
+                "<td>" + r.time + "</td>" +
+                "<td>x" + r.min + "</td>" +
+                "<td>x" + r.avg + "</td>" +
+                "<td>x" + r.max + "</td>" +
+                "<td>" + status + "</td>" +
+            "</tr>";
+        }).join("");
+
+        setHtml("roundsBody", rows);
+    })();
+</script>
+</body>
+</html>
