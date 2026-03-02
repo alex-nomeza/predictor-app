@@ -22,7 +22,7 @@
     function parseTime(raw) {
         const m = (raw || "").trim().match(/^(\d{1,2}):(\d{1,2}):(\d{1,2})$/);
         if (!m) {
-            return { h: 2, m: 53, s: 0, text: "02:53:00" };
+            return null;
         }
         const h = Math.min(23, Math.max(0, Number.parseInt(m[1], 10) || 0));
         const mm = Math.min(59, Math.max(0, Number.parseInt(m[2], 10) || 0));
@@ -40,10 +40,36 @@
         return `${p1}:${p2}:${p3}`;
     }
 
+    function resetOutput() {
+        setText("avPredTime", "--:--:--");
+        setText("avPredValue", "x--");
+        setText("avMin", "x--");
+        setText("avAvg", "x--");
+        setText("avMax", "x--");
+        setText("avProbNext", "--%");
+        setText("avProb3", "--%");
+        setText("avConf", "--%");
+        setHtml("avRounds", '<span class="interval-chip">Remplissez les entrees pour lancer une prediction</span>');
+    }
+
     function update() {
-        const t = parseTime(byId("avInputTime").value);
-        const dec = (byId("avInputDec").value || "").replace(/\D/g, "").slice(0, 10);
-        const prev = Number.parseFloat((byId("avInputPrev").value || "").replace(/[^\d.]/g, "")) || 1;
+        const rawTime = (byId("avInputTime").value || "").trim();
+        const rawDec = (byId("avInputDec").value || "").trim();
+        const rawPrev = (byId("avInputPrev").value || "").trim();
+
+        if (!rawTime || !rawDec || !rawPrev) {
+            resetOutput();
+            return;
+        }
+
+        const t = parseTime(rawTime);
+        const dec = rawDec.replace(/\D/g, "").slice(0, 10);
+        const prev = Number.parseFloat(rawPrev.replace(/[^\d.]/g, ""));
+
+        if (!t || !dec || !Number.isFinite(prev) || prev <= 0) {
+            resetOutput();
+            return;
+        }
 
         byId("avInputTime").value = t.text;
         byId("avInputDec").value = dec;
@@ -80,18 +106,11 @@
 
         byId("avCalcBtn").addEventListener("click", runPrediction);
 
-        byId("avSampleBtn").addEventListener("click", () => {
-            byId("avInputTime").value = "02:53:00";
-            byId("avInputPrev").value = "2.24";
-            byId("avInputDec").value = "4808686729";
-            update();
-        });
-
         byId("avResetBtn").addEventListener("click", () => {
-            byId("avInputTime").value = "02:53:00";
-            byId("avInputPrev").value = "1.00";
+            byId("avInputTime").value = "";
+            byId("avInputPrev").value = "";
             byId("avInputDec").value = "";
-            update();
+            resetOutput();
         });
 
         byId("avInputTime").addEventListener("input", function () {
@@ -110,6 +129,6 @@
             }
         });
 
-        update();
+        resetOutput();
     });
 })();

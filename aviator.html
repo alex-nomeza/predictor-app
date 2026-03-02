@@ -44,20 +44,19 @@
                 <div class="form-grid">
                     <label>
                         Heure dernier crash (hh:mm:ss)
-                        <input type="text" id="avInputTime" value="02:53:00" maxlength="8" inputmode="numeric">
+                        <input type="text" id="avInputTime" placeholder="hh:mm:ss" maxlength="8" inputmode="numeric">
                     </label>
                     <label>
                         Resultat precedent
-                        <input type="text" id="avInputPrev" value="2.24">
+                        <input type="text" id="avInputPrev" placeholder="ex: 2.24">
                     </label>
                     <label>
                         Decimal (10 chiffres)
-                        <input type="text" id="avInputDec" value="4808686729" maxlength="10" inputmode="numeric">
+                        <input type="text" id="avInputDec" maxlength="10" inputmode="numeric" placeholder="ex: 4808686729">
                     </label>
                 </div>
                 <div class="actions">
                     <button id="avCalcBtn">Calculer AVIATOR</button>
-                    <button id="avSampleBtn" class="alt" type="button">Exemple</button>
                     <button id="avResetBtn" class="alt" type="button">Reinitialiser</button>
                 </div>
                 <p class="helper-line">Le format de l'heure est assiste automatiquement: `hh:mm:ss`.</p>
@@ -71,17 +70,17 @@
                     <strong class="prediction-time" id="avPredTime">--:--:--</strong>
                 </div>
                 <div class="result-stats">
-                    <span>Resultat: <strong id="avPredValue">x1.00</strong></span>
-                    <span>Min: <strong id="avMin">x1.00</strong></span>
-                    <span>Moy: <strong id="avAvg">x1.00</strong></span>
+                    <span>Resultat: <strong id="avPredValue">x--</strong></span>
+                    <span>Min: <strong id="avMin">x--</strong></span>
+                    <span>Moy: <strong id="avAvg">x--</strong></span>
                 </div>
                 <div class="result-stats">
-                    <span>Max: <strong id="avMax">x1.00</strong></span>
-                    <span>P(>x1.40): <strong id="avProbNext">0.00%</strong></span>
-                    <span>P(3 tours): <strong id="avProb3">0.00%</strong></span>
+                    <span>Max: <strong id="avMax">x--</strong></span>
+                    <span>P(>x1.40): <strong id="avProbNext">--%</strong></span>
+                    <span>P(3 tours): <strong id="avProb3">--%</strong></span>
                 </div>
                 <div class="result-stats">
-                    <span>Confiance: <strong id="avConf">0.0%</strong></span>
+                    <span>Confiance: <strong id="avConf">--%</strong></span>
                     <span>Projection: <strong>3 tours max</strong></span>
                     <span>Mode: <strong>Aviator spec</strong></span>
                 </div>

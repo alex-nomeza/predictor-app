@@ -132,15 +132,34 @@
         };
     }
 
+    function resetOutput() {
+        setText("predictedTimeValue", "--:--:--");
+        setText("minResultValue", "x--");
+        setText("avgResultValue", "x--");
+        setText("maxResultValue", "x--");
+        setText("probNext150", "--%");
+        setText("probThree150", "--%");
+        setText("modelConfidence", "--%");
+        setHtml("highIntervalsList", '<span class="interval-chip">Remplissez les entrees pour lancer une prediction</span>');
+    }
+
     function sanitizeInputs() {
-        let dec = (getInputValue("inputDec", "4808686729") || "").trim();
-        const timeRaw = getInputValue("inputLastTime", "02:53:00");
-        let previousResult = Number.parseFloat((getInputValue("inputResult", "4.12") || "").replace(/[^\d.]/g, ""));
+        const rawDec = (getInputValue("inputDec", "") || "").trim();
+        const rawTime = (getInputValue("inputLastTime", "") || "").trim();
+        const rawPrev = (getInputValue("inputResult", "") || "").trim();
 
-        dec = dec.replace(/\D/g, "").slice(0, 10) || "4808686729";
-        previousResult = Number.isFinite(previousResult) && previousResult > 0 ? previousResult : 1;
+        if (!rawDec || !rawTime || !rawPrev) {
+            return null;
+        }
 
-        const parsedTime = sanitizeTime(timeRaw);
+        let dec = rawDec.replace(/\D/g, "").slice(0, 10);
+        let previousResult = Number.parseFloat(rawPrev.replace(/[^\d.]/g, ""));
+
+        if (!dec || !Number.isFinite(previousResult) || previousResult <= 0) {
+            return null;
+        }
+
+        const parsedTime = sanitizeTime(rawTime);
 
         if (byId("inputDec")) byId("inputDec").value = dec;
         if (byId("inputResult")) byId("inputResult").value = String(previousResult);
@@ -157,14 +176,13 @@
     }
 
     function updateDisplay(addHistory) {
-        const {
-            dec,
-            previousResult,
-            lastHour,
-            lastMinute,
-            lastSecond,
-            lastTime,
-        } = sanitizeInputs();
+        const sanitized = sanitizeInputs();
+        if (!sanitized) {
+            resetOutput();
+            return;
+        }
+
+        const { dec, previousResult, lastHour, lastMinute, lastSecond, lastTime } = sanitized;
 
         const threshold = 1.5;
         const empirical = getEmpiricalMetrics(threshold);
@@ -277,18 +295,11 @@
 
         byId("predictBtn").addEventListener("click", runPrediction);
 
-        byId("sampleBtn").addEventListener("click", () => {
-            byId("inputLastTime").value = "02:53:00";
-            byId("inputResult").value = "4.12";
-            byId("inputDec").value = "4808686729";
-            updateDisplay(true);
-        });
-
         byId("resetBtn").addEventListener("click", () => {
-            byId("inputLastTime").value = "02:53:00";
-            byId("inputResult").value = "1.00";
+            byId("inputLastTime").value = "";
+            byId("inputResult").value = "";
             byId("inputDec").value = "";
-            updateDisplay(false);
+            resetOutput();
         });
 
         byId("clearHistoryBtn").addEventListener("click", clearHist);
@@ -319,6 +330,6 @@
     window.addEventListener("load", () => {
         loadHist();
         setupEvents();
-        updateDisplay(true);
+        resetOutput();
     });
 })();

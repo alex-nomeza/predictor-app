@@ -44,20 +44,19 @@
                 <div class="form-grid">
                     <label>
                         Heure dernier crash (hh:mm:ss)
-                        <input type="text" id="jxInputTime" value="03:12:00" maxlength="8" inputmode="numeric">
+                        <input type="text" id="jxInputTime" placeholder="hh:mm:ss" maxlength="8" inputmode="numeric">
                     </label>
                     <label>
                         Resultat precedent
-                        <input type="text" id="jxInputPrev" value="1.88">
+                        <input type="text" id="jxInputPrev" placeholder="ex: 1.88">
                     </label>
                     <label>
                         Decimal (10 chiffres)
-                        <input type="text" id="jxInputDec" value="6284062193" maxlength="10" inputmode="numeric">
+                        <input type="text" id="jxInputDec" maxlength="10" inputmode="numeric" placeholder="ex: 6284062193">
                     </label>
                 </div>
                 <div class="actions">
                     <button id="jxCalcBtn">Calculer JET X</button>
-                    <button id="jxSampleBtn" class="alt" type="button">Exemple</button>
                     <button id="jxResetBtn" class="alt" type="button">Reinitialiser</button>
                 </div>
                 <p class="helper-line">Les donnees non numeriques sont retirees automatiquement.</p>
@@ -71,17 +70,17 @@
                     <strong class="prediction-time" id="jxPredTime">--:--:--</strong>
                 </div>
                 <div class="result-stats">
-                    <span>Resultat: <strong id="jxPredValue">x1.00</strong></span>
-                    <span>Min: <strong id="jxMin">x1.00</strong></span>
-                    <span>Moy: <strong id="jxAvg">x1.00</strong></span>
+                    <span>Resultat: <strong id="jxPredValue">x--</strong></span>
+                    <span>Min: <strong id="jxMin">x--</strong></span>
+                    <span>Moy: <strong id="jxAvg">x--</strong></span>
                 </div>
                 <div class="result-stats">
-                    <span>Max: <strong id="jxMax">x1.00</strong></span>
-                    <span>P(>x1.60): <strong id="jxProbNext">0.00%</strong></span>
-                    <span>P(3 tours): <strong id="jxProb3">0.00%</strong></span>
+                    <span>Max: <strong id="jxMax">x--</strong></span>
+                    <span>P(>x1.60): <strong id="jxProbNext">--%</strong></span>
+                    <span>P(3 tours): <strong id="jxProb3">--%</strong></span>
                 </div>
                 <div class="result-stats">
-                    <span>Confiance: <strong id="jxConf">0.0%</strong></span>
+                    <span>Confiance: <strong id="jxConf">--%</strong></span>
                     <span>Projection: <strong>3 tours max</strong></span>
                     <span>Mode: <strong>Jet X spec</strong></span>
                 </div>

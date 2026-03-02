@@ -44,20 +44,19 @@
                 <div class="form-grid">
                     <label>
                         Heure dernier crash (hh:mm:ss)
-                        <input type="text" id="inputLastTime" value="02:53:00" placeholder="hh:mm:ss" maxlength="8" inputmode="numeric">
+                        <input type="text" id="inputLastTime" placeholder="hh:mm:ss" maxlength="8" inputmode="numeric">
                     </label>
                     <label>
                         Resultat precedent
-                        <input type="text" id="inputResult" value="4.12" placeholder="4.12">
+                        <input type="text" id="inputResult" placeholder="ex: 4.12">
                     </label>
                     <label>
                         Decimal (10 chiffres)
-                        <input type="text" id="inputDec" value="4808686729" maxlength="10" inputmode="numeric" placeholder="4808686729">
+                        <input type="text" id="inputDec" maxlength="10" inputmode="numeric" placeholder="ex: 4808686729">
                     </label>
                 </div>
                 <div class="actions">
                     <button id="predictBtn">Calculer la prediction</button>
-                    <button id="sampleBtn" class="alt" type="button">Charger un exemple</button>
                     <button id="resetBtn" class="alt" type="button">Reinitialiser</button>
                 </div>
                 <p class="helper-line">Astuce: les champs sont normalises automatiquement (heure, decimal et resultat).</p>
@@ -68,17 +67,17 @@
             <section class="panel prediction-panel">
                 <h2>Prediction</h2>
                 <div class="prediction-main">
-                    <strong class="prediction-time" id="predictedTimeValue">03:04:00</strong>
+                    <strong class="prediction-time" id="predictedTimeValue">--:--:--</strong>
                 </div>
                 <div class="result-stats">
-                    <span>Min: <strong id="minResultValue">x1.00</strong></span>
-                    <span>Moy: <strong id="avgResultValue">x1.00</strong></span>
-                    <span>Max: <strong id="maxResultValue">x1.00</strong></span>
+                    <span>Min: <strong id="minResultValue">x--</strong></span>
+                    <span>Moy: <strong id="avgResultValue">x--</strong></span>
+                    <span>Max: <strong id="maxResultValue">x--</strong></span>
                 </div>
                 <div class="result-stats">
-                    <span>P(>x1.50): <strong id="probNext150">0.00%</strong></span>
-                    <span>P(3 tours): <strong id="probThree150">0.00%</strong></span>
-                    <span>Confiance: <strong id="modelConfidence">0.0%</strong></span>
+                    <span>P(>x1.50): <strong id="probNext150">--%</strong></span>
+                    <span>P(3 tours): <strong id="probThree150">--%</strong></span>
+                    <span>Confiance: <strong id="modelConfidence">--%</strong></span>
                 </div>
                 <div class="intervals-box">
                     <div class="intervals-title">3 tours possibles > x1.50 (minimum, moyenne, maximum)</div>

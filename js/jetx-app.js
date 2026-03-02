@@ -22,7 +22,7 @@
     function parseTime(raw) {
         const m = (raw || "").trim().match(/^(\d{1,2}):(\d{1,2}):(\d{1,2})$/);
         if (!m) {
-            return { h: 3, m: 12, s: 0, text: "03:12:00" };
+            return null;
         }
         const h = Math.min(23, Math.max(0, Number.parseInt(m[1], 10) || 0));
         const mm = Math.min(59, Math.max(0, Number.parseInt(m[2], 10) || 0));
@@ -40,10 +40,36 @@
         return `${p1}:${p2}:${p3}`;
     }
 
+    function resetOutput() {
+        setText("jxPredTime", "--:--:--");
+        setText("jxPredValue", "x--");
+        setText("jxMin", "x--");
+        setText("jxAvg", "x--");
+        setText("jxMax", "x--");
+        setText("jxProbNext", "--%");
+        setText("jxProb3", "--%");
+        setText("jxConf", "--%");
+        setHtml("jxRounds", '<span class="interval-chip">Remplissez les entrees pour lancer une prediction</span>');
+    }
+
     function update() {
-        const t = parseTime(byId("jxInputTime").value);
-        const dec = (byId("jxInputDec").value || "").replace(/\D/g, "").slice(0, 10);
-        const prev = Number.parseFloat((byId("jxInputPrev").value || "").replace(/[^\d.]/g, "")) || 1;
+        const rawTime = (byId("jxInputTime").value || "").trim();
+        const rawDec = (byId("jxInputDec").value || "").trim();
+        const rawPrev = (byId("jxInputPrev").value || "").trim();
+
+        if (!rawTime || !rawDec || !rawPrev) {
+            resetOutput();
+            return;
+        }
+
+        const t = parseTime(rawTime);
+        const dec = rawDec.replace(/\D/g, "").slice(0, 10);
+        const prev = Number.parseFloat(rawPrev.replace(/[^\d.]/g, ""));
+
+        if (!t || !dec || !Number.isFinite(prev) || prev <= 0) {
+            resetOutput();
+            return;
+        }
 
         byId("jxInputTime").value = t.text;
         byId("jxInputDec").value = dec;
@@ -80,18 +106,11 @@
 
         byId("jxCalcBtn").addEventListener("click", runPrediction);
 
-        byId("jxSampleBtn").addEventListener("click", () => {
-            byId("jxInputTime").value = "03:12:00";
-            byId("jxInputPrev").value = "1.88";
-            byId("jxInputDec").value = "6284062193";
-            update();
-        });
-
         byId("jxResetBtn").addEventListener("click", () => {
-            byId("jxInputTime").value = "03:12:00";
-            byId("jxInputPrev").value = "1.00";
+            byId("jxInputTime").value = "";
+            byId("jxInputPrev").value = "";
             byId("jxInputDec").value = "";
-            update();
+            resetOutput();
         });
 
         byId("jxInputTime").addEventListener("input", function () {
@@ -110,6 +129,6 @@
             }
         });
 
-        update();
+        resetOutput();
     });
 })();
