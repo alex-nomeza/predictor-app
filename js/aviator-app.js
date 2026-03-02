@@ -73,10 +73,27 @@
     }
 
     window.addEventListener("load", () => {
-        byId("avCalcBtn").addEventListener("click", (e) => {
+        const runPrediction = (e) => {
             e.preventDefault();
             update();
+        };
+
+        byId("avCalcBtn").addEventListener("click", runPrediction);
+
+        byId("avSampleBtn").addEventListener("click", () => {
+            byId("avInputTime").value = "02:53:00";
+            byId("avInputPrev").value = "2.24";
+            byId("avInputDec").value = "4808686729";
+            update();
         });
+
+        byId("avResetBtn").addEventListener("click", () => {
+            byId("avInputTime").value = "02:53:00";
+            byId("avInputPrev").value = "1.00";
+            byId("avInputDec").value = "";
+            update();
+        });
+
         byId("avInputTime").addEventListener("input", function () {
             this.value = formatTimeInputLive(this.value);
         });
@@ -86,6 +103,13 @@
         byId("avInputPrev").addEventListener("input", function () {
             this.value = (this.value || "").replace(/[^\d.]/g, "");
         });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.ctrlKey && event.key === "Enter") {
+                runPrediction(event);
+            }
+        });
+
         update();
     });
 })();

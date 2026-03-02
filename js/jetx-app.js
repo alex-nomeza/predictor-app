@@ -73,10 +73,27 @@
     }
 
     window.addEventListener("load", () => {
-        byId("jxCalcBtn").addEventListener("click", (e) => {
+        const runPrediction = (e) => {
             e.preventDefault();
             update();
+        };
+
+        byId("jxCalcBtn").addEventListener("click", runPrediction);
+
+        byId("jxSampleBtn").addEventListener("click", () => {
+            byId("jxInputTime").value = "03:12:00";
+            byId("jxInputPrev").value = "1.88";
+            byId("jxInputDec").value = "6284062193";
+            update();
         });
+
+        byId("jxResetBtn").addEventListener("click", () => {
+            byId("jxInputTime").value = "03:12:00";
+            byId("jxInputPrev").value = "1.00";
+            byId("jxInputDec").value = "";
+            update();
+        });
+
         byId("jxInputTime").addEventListener("input", function () {
             this.value = formatTimeInputLive(this.value);
         });
@@ -86,6 +103,13 @@
         byId("jxInputPrev").addEventListener("input", function () {
             this.value = (this.value || "").replace(/[^\d.]/g, "");
         });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.ctrlKey && event.key === "Enter") {
+                runPrediction(event);
+            }
+        });
+
         update();
     });
 })();

@@ -270,9 +270,25 @@
     }
 
     function setupEvents() {
-        byId("predictBtn").addEventListener("click", (e) => {
+        const runPrediction = (e) => {
             e.preventDefault();
             updateDisplay(true);
+        };
+
+        byId("predictBtn").addEventListener("click", runPrediction);
+
+        byId("sampleBtn").addEventListener("click", () => {
+            byId("inputLastTime").value = "02:53:00";
+            byId("inputResult").value = "4.12";
+            byId("inputDec").value = "4808686729";
+            updateDisplay(true);
+        });
+
+        byId("resetBtn").addEventListener("click", () => {
+            byId("inputLastTime").value = "02:53:00";
+            byId("inputResult").value = "1.00";
+            byId("inputDec").value = "";
+            updateDisplay(false);
         });
 
         byId("clearHistoryBtn").addEventListener("click", clearHist);
@@ -291,6 +307,12 @@
 
         byId("inputLastTime").addEventListener("input", function () {
             this.value = formatTimeInputLive(this.value);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.ctrlKey && event.key === "Enter") {
+                runPrediction(event);
+            }
         });
     }
 

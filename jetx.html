@@ -17,9 +17,25 @@
             <a href="aviator.html" class="menu-item">AVIATOR</a>
             <a href="index.html" class="menu-item">COSMOS</a>
             <a href="jetx.html" class="menu-item active">JET X</a>
+            <a href="docs/index.html?file=mode-emploi-fr.md" class="menu-item">MODE D'EMPLOI</a>
             <a href="docs/index.html" class="menu-item">DOCS</a>
         </nav>
     </header>
+
+    <section class="panel intro-panel">
+        <h1 class="intro-title">Module JET X</h1>
+        <p class="intro-lead">Interface orientee lecture defensive pour estimer la fenetre de sortie des prochains tours.</p>
+        <ol class="guide-steps">
+            <li>Remplissez heure, decimal et resultat precedent.</li>
+            <li>Lancez l'estimation en un clic ou via <kbd>Ctrl</kbd> + <kbd>Entrer</kbd>.</li>
+            <li>Comparez min/moy/max avant toute decision.</li>
+        </ol>
+        <div class="quick-badges">
+            <span class="quick-badge">Seuil: x1.60</span>
+            <span class="quick-badge">Signal prudent</span>
+            <span class="quick-badge">3 tours max</span>
+        </div>
+    </section>
 
     <section class="dashboard-grid">
         <div class="column column-left">
@@ -41,7 +57,10 @@
                 </div>
                 <div class="actions">
                     <button id="jxCalcBtn">Calculer JET X</button>
+                    <button id="jxSampleBtn" class="alt" type="button">Exemple</button>
+                    <button id="jxResetBtn" class="alt" type="button">Reinitialiser</button>
                 </div>
+                <p class="helper-line">Les donnees non numeriques sont retirees automatiquement.</p>
             </section>
         </div>
 

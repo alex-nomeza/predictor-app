@@ -26,7 +26,7 @@
             display: grid;
             gap: 0.8rem;
         }
-        .bar {
+        .navbar {
             background: var(--panel);
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -36,6 +36,7 @@
             flex-wrap: wrap;
         }
         .btn {
+            display: inline-block;
             background: #202b49;
             color: var(--text);
             border: 1px solid var(--border);
@@ -44,6 +45,7 @@
             cursor: pointer;
             font-weight: 600;
             font-size: 0.85rem;
+            text-decoration: none;
         }
         .btn.active {
             border-color: var(--accent);
@@ -75,12 +77,16 @@
 </head>
 <body>
 <div class="wrap">
-    <div class="bar">
-        <button class="btn active" data-file="algo-fr.md">Algo FR</button>
+    <nav class="navbar">
+        <button class="btn active" data-file="mode-emploi-fr.md">Mode d'emploi</button>
+        <button class="btn" data-file="algo-fr.md">Algo FR</button>
         <button class="btn" data-file="algo-en.md">Algo EN</button>
         <button class="btn" data-file="roadmap.md">Roadmap</button>
+        <a class="btn" href="../index.html">COSMOS</a>
+        <a class="btn" href="../aviator.html">AVIATOR</a>
+        <a class="btn" href="../jetx.html">JET X</a>
         <span class="hint">Affichage local des fichiers Markdown du dossier docs.</span>
-    </div>
+    </nav>
     <article id="doc" class="doc">Chargement...</article>
 </div>
 
@@ -161,16 +167,37 @@
         document.getElementById("doc").innerHTML = renderMarkdown(text);
     }
 
+    const allowedFiles = ["mode-emploi-fr.md", "algo-fr.md", "algo-en.md", "roadmap.md"];
     const buttons = Array.from(document.querySelectorAll(".btn[data-file]"));
+
+    function getRequestedFile() {
+        const params = new URLSearchParams(window.location.search);
+        const file = params.get("file");
+        return allowedFiles.includes(file) ? file : "mode-emploi-fr.md";
+    }
+
+    function setActiveButton(file) {
+        buttons.forEach((b) => {
+            if (b.dataset.file === file) {
+                b.classList.add("active");
+            } else {
+                b.classList.remove("active");
+            }
+        });
+    }
+
     buttons.forEach((btn) => {
         btn.addEventListener("click", () => {
-            buttons.forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            loadDoc(btn.dataset.file);
+            const file = btn.dataset.file;
+            setActiveButton(file);
+            history.replaceState(null, "", `?file=${encodeURIComponent(file)}`);
+            loadDoc(file);
         });
     });
 
-    loadDoc("algo-fr.md");
+    const initialFile = getRequestedFile();
+    setActiveButton(initialFile);
+    loadDoc(initialFile);
 </script>
 </body>
 </html>

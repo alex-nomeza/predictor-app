@@ -17,9 +17,25 @@
             <a href="aviator.html" class="menu-item">AVIATOR</a>
             <a href="index.html" class="menu-item active">COSMOS</a>
             <a href="jetx.html" class="menu-item">JET X</a>
+            <a href="docs/index.html?file=mode-emploi-fr.md" class="menu-item">MODE D'EMPLOI</a>
             <a href="docs/index.html" class="menu-item">DOCS</a>
         </nav>
     </header>
+
+    <section class="panel intro-panel">
+        <h1 class="intro-title">Dashboard COSMOS</h1>
+        <p class="intro-lead">Parcours simple: saisir les 3 donnees, calculer, puis lire la projection des 3 tours.</p>
+        <ol class="guide-steps">
+            <li>Entrez l'heure, le resultat precedent et le decimal.</li>
+            <li>Cliquez sur "Calculer la prediction" (raccourci <kbd>Ctrl</kbd> + <kbd>Entrer</kbd>).</li>
+            <li>Analysez la confiance, les probabilites et l'historique.</li>
+        </ol>
+        <div class="quick-badges">
+            <span class="quick-badge">Mode: COSMOS</span>
+            <span class="quick-badge">Projection: 3 tours</span>
+            <span class="quick-badge">Seuil: x1.50</span>
+        </div>
+    </section>
 
     <section class="dashboard-grid">
         <div class="column column-left">
@@ -41,7 +57,10 @@
                 </div>
                 <div class="actions">
                     <button id="predictBtn">Calculer la prediction</button>
+                    <button id="sampleBtn" class="alt" type="button">Charger un exemple</button>
+                    <button id="resetBtn" class="alt" type="button">Reinitialiser</button>
                 </div>
+                <p class="helper-line">Astuce: les champs sont normalises automatiquement (heure, decimal et resultat).</p>
             </section>
         </div>
 
